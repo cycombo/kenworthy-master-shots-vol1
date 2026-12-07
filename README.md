@@ -1,40 +1,210 @@
-# kenworthy-master-shots-vol1
+# 大师镜头（第一卷）· 可执行拍摄手册
 
-Agent skill generated from *《大师镜头（第一卷）：低成本拍大片的100个高级技巧》* by Christopher Kenworthy (translated by 魏俊彦) with [book-to-skill](https://github.com/virgiliojr94/book-to-skill).
+> Agent skill generated from *《大师镜头（第一卷）：低成本拍大片的100个高级技巧》* by Christopher Kenworthy (translated by 魏俊彦) with [book-to-skill](https://github.com/virgiliojr94/book-to-skill).
 
-A camera-direction playbook: given a scene description (a fight, a chase, an entrance, suspense, a reveal, a scare, a car scene, dialogue, an argument, an intimate scene), it selects 2–3 of the book's 100 numbered techniques and outputs an executable shot plan — lens, camera position and height, camera movement, actor blocking and timing, editing/safety notes, and reference films.
+把克里斯托弗·肯沃斯《大师镜头》第一卷的 **100 个镜头技巧**整理成 AI 可以直接执行的手册。你描述一个场景，AI 从 100 个技巧里选出合适的组合，输出一份可以直接拿去拍的镜头方案：用什么镜头、机位放在哪里多高、摄影机怎么动、演员怎么走、什么时候停、剪辑和安全上要注意什么。
 
-> The content of this skill is synthesized summaries and structured extraction, not the book text. Film titles are referenced for illustration only.
+它不是读书笔记，而是一套**拍摄决策工具**：每个技巧都写成了"用途 → 镜头 → 操作步骤 → 要点 → 参考影片"的可执行形式。
 
-## Install
+---
+
+## 目录
+
+- [它解决什么问题](#它解决什么问题)
+- [100 个技巧总览](#100-个技巧总览)
+- [使用方式](#使用方式)
+- [示例：从场景描述到镜头方案](#示例从场景描述到镜头方案)
+- [作者的核心判断原则](#作者的核心判断原则)
+- [文件结构](#文件结构)
+- [安装](#安装)
+- [适用范围与限制](#适用范围与限制)
+- [内容说明](#内容说明)
+
+---
+
+## 它解决什么问题
+
+拍一个场景时，导演真正要做的决定是有限的几类：
+
+- 用长焦还是短焦？
+- 摄影机放在演员的哪一侧、多高？
+- 摄影机是推、退、摇，还是完全不动？
+- 演员怎么走位、什么时候转身、什么时候停？
+- 哪里切、切几次、还是一镜到底？
+
+这本书的价值在于，肯沃斯把这几类决定在 12 种场景类型里的**最佳答案**一条条列了出来，而且每一条都配了电影实例。本仓库把这些答案结构化，让 AI 在你给出场景后，能像查字典一样定位到具体技巧，并组合成方案。
+
+典型的使用场景：
+
+| 你在做什么 | 可以这样问 |
+|---|---|
+| 写分镜脚本 | "主角在巷子里被追，突然被抓住，设计镜头" |
+| 现场拍片前预排 | "技巧 1.4 打倒在地，完整操作步骤" |
+| 评估已有方案 | "两个人物争执，谁占上风怎么用镜头表现" |
+| 学习镜头语言 | "第七章惊惧镜头有哪些技巧" |
+| 用 AI 生成视频或分镜图前定机位 | "两人初吻，三个角度分别怎么拍" |
+
+---
+
+## 100 个技巧总览
+
+| 章 | 场景类型 | 技巧 | 核心手法 |
+|---|---|---|---|
+| [ch01](chapters/ch01-fight-scenes.md) | 打斗镜头 | 1.1–1.8 | 长焦特效、紧跟演员、桌上扭打、含蓄暴力、胜利瞬间 |
+| [ch02](chapters/ch02-chase-scenes.md) | 追逐镜头 | 2.1–2.10 | 紧跟被追踪者、长焦摇拍、双机不同速度、手持 vs 推车 |
+| [ch03](chapters/ch03-entrances-exits.md) | 角色登场和退场 | 3.1–3.8 | 焦点转换、华丽转身、静静现身、关窗、移动摇拍 |
+| [ch04](chapters/ch04-suspense-search-stakeout.md) | 悬疑、搜索与潜伏 | 4.1–4.9 | 轻微后退、未知之惧、等长交替剪辑、寻找线索、危险逼近 |
+| [ch05](chapters/ch05-story-beats.md) | 情节变化 | 5.1–5.9 | 镜头推近、演员后退、摇拍加移步、突出静态、移动道具 |
+| [ch06](chapters/ch06-reveals-discoveries.md) | 现身和发现 | 6.1–6.9 | 镜面门、拉开帷幕、鹤立鸡群、目光转移、目光扫视 |
+| [ch07](chapters/ch07-fear-shots.md) | 惊惧镜头 | 7.1–7.9 | 营造紧张气氛、误导的震惊、恐惧之地、视觉惊吓、出其不意 |
+| [ch08](chapters/ch08-directing-attention.md) | 引导注意力 | 8.1–8.7 | 线索物、人物交替、反射、停下脚步、夺目色彩 |
+| [ch09](chapters/ch09-car-scenes.md) | 车内场景 | 9.1–9.7 | 前座 / 后座视角、反光镜、透过车窗、边走边谈 |
+| [ch10](chapters/ch10-dialogue-scenes.md) | 对话场景 | 10.1–10.8 | 同速双推、背景淡出、分享镜头、不同高度、镜中对话 |
+| [ch11](chapters/ch11-conflict-arguments.md) | 争执和冲突 | 11.1–11.8 | 绕圈、镜头袭来、防卫的镜头、十字交叉、边走边吵 |
+| [ch12](chapters/ch12-love-passion-scenes.md) | 爱情与激情场景 | 12.1–12.8 | 眼神交流、初吻三角度、空床过渡、只拍面部、细节取胜 |
+
+完整速查表见 [techniques.md](techniques.md)：100 个技巧的编号、用途、镜头 / 机位 / 运动，以及"场景 → 技巧"对照表。
+
+---
+
+## 使用方式
+
+技能入口 [SKILL.md](SKILL.md) 规定了 AI 的工作流：
+
+1. **判断场景类型**：打斗、追逐、出场退场、悬疑、情绪转折、揭示、惊吓、引导注意力、车内、对话、争执、亲密。
+2. **查速查表选技巧**：在 `techniques.md` 的"场景 → 技巧"表里定位 2–3 个技巧编号。作者本人也建议把几样技巧结合起来，创造新的拍摄手法。
+3. **读取对应章节**：`chapters/chNN-*.md` 里每个技巧都有完整的操作步骤、要点和参考影片。
+4. **输出镜头方案**：固定格式，包含镜头、机位、运动、演员走位与时机、剪辑 / 安全要点、参考影片。
+5. **需要判断规则时查决策表**：[cheatsheet.md](cheatsheet.md) 提供选镜头、定机位高度、动还是静的决策表，以及常见问题信号。
+
+你可以这样调用：
+
+```
+描述场景：  "狭窄走廊里女主被追踪者追赶，突然被抓住，设计镜头"
+指定技巧：  "技巧 1.4 打倒在地"
+指定章节：  "ch07"
+浏览索引：  "第十二章有哪些技巧"
+组合技巧：  "把 5.1 镜头推近和 10.3 分享镜头结合用在一场对话里"
+```
+
+---
+
+## 示例：从场景描述到镜头方案
+
+**输入**
+
+> 狭窄的巷子里，女主角被追踪者追赶，她自认为甩掉了对方，停下来喘气，结果对方突然出现在她面前抓住她。
+
+**AI 的处理过程**
+
+1. 场景类型：追逐，外加一个惊吓转折。
+2. 从速查表选出三个技巧：
+   - **2.3 狭窄空间中追逐**：让她无处可躲。
+   - **2.5 制造惊恐**：她自以为甩掉了对方的那段停顿。
+   - **2.7 突然袭击**：打破"袭击者视角慢慢逼近"的定式。
+
+**输出（节选）**
+
+```
+镜头 1 ｜ 技巧 2.3 狭窄空间中追逐
+- 目的：让观众感到她无处可躲
+- 镜头：短焦 / 广角
+- 机位：巷子正中，低角度仰拍
+- 运动：演员朝镜头跑来，临近摄影机时转为摇拍；演员跑过镜头后停拍
+- 演员走位与时机：跑到一半回头看一眼身后
+- 剪辑 / 安全要点：背景要昏暗，空间要局促
+- 参考影片：《少数派报告》（2002）
+
+镜头 2 ｜ 技巧 2.5 制造惊恐
+- 目的：奔跑段落中段的停顿，制造"身后有东西"的恐惧
+- 镜头：长焦
+- 机位：低于演员头部，仰角，摄影机别动
+- 运动：静止
+- 演员走位与时机：她背靠墙壁停下（给她一个没被立刻发现的理由），听到声响后惊慌张望
+- 剪辑 / 安全要点：只拍演员，不拍她身后的空间
+- 参考影片：《深入敌后》（2001）
+
+镜头 3 ｜ 技巧 2.7 突然袭击
+- 目的：观众以为袭击者还在远处时，他一步就抓到了她
+- 镜头：短焦
+- 机位：紧跟在她身后
+- 运动：摄影机稍稍追上一点
+- 演员走位与时机：给她一个目标（巷子尽头的门）；在她到达目标前，袭击者一个箭步跑进画面抓住她，整个过程只有几秒
+- 剪辑 / 安全要点：角色跑向的是观众已经期待的目标，袭击者入场要出人意料
+- 参考影片：《拿命线索》（2002）
+```
+
+---
+
+## 作者的核心判断原则
+
+这些原则贯穿全书，是 AI 做选择的依据：
+
+- **长焦压缩，短焦夸张**：要让拳头、危险或两个人"看起来更近"，用长焦；要让动作和速度更夸张，用短焦。应该是你选镜头，而不是拍摄距离逼你用哪个镜头。
+- **心理外显**：再深的想法没有行动也出不了戏。意识到 → 推近并锚定眼睛；呆住 → 演员后退；下决心 → 人机同时转向；放弃 → 移动道具推她转身。
+- **观众看到演员没看到的，才是悬疑**（希区柯克定义）。
+- **先建立预期，再打破它**：惊吓、突然袭击、揭示都靠"让观众放松或分神，然后出招"，而且分神必须有剧情理由。
+- **机位变化要有理由**：由线索物、演员走位或情节需要带动机位移动，观众不应察觉摄影机在动。
+- **演员停，摄影机停**。
+- **技术纯熟之后，创意才能真正实现**；后期剪辑弥补不了拍摄时的所有错误。
+
+---
+
+## 文件结构
+
+```
+kenworthy-master-shots-vol1/
+├── SKILL.md          入口：工作流、核心原则、场景速查、章节与主题索引
+├── techniques.md     100 个技巧速查表 + 场景 → 技巧对照
+├── chapters/         12 个章节文件，每个技巧的完整操作步骤与实例拆解
+│   ├── ch01-fight-scenes.md
+│   ├── ...
+│   └── ch12-love-passion-scenes.md
+├── glossary.md       关键术语（按主题分组）
+├── patterns.md       12 个跨章节的通用拍摄模式
+├── cheatsheet.md     决策表：镜头、机位高度、动与静、时间阈值、常见问题
+└── README.md
+```
+
+每个章节文件的结构：
+
+- **Core Idea**：本章要解决的问题
+- **技巧操作手册**：每个技巧的用途、镜头、操作步骤、要点、参考影片
+- **Key Concepts / Mental Models / Anti-patterns**：关键概念、"想表现 X 就用 Y"的判断方式、常见错误
+- **Worked Example**：从原书引用的电影中还原一个完整实例
+- **Key Takeaways / Connects To**：必须记住的要点，以及和其他章节的关联
+
+---
+
+## 安装
+
+**Agent Skills 兼容宿主（Copilot CLI、Amp、Codex、Claude Code、OpenCode 等）**
 
 ```
 npx skills add https://github.com/cycombo/kenworthy-master-shots-vol1 --skill kenworthy-master-shots-vol1
 ```
 
-Or clone into your agent's skills directory:
+**WorkBuddy**
 
 ```
 git clone https://github.com/cycombo/kenworthy-master-shots-vol1.git ~/.workbuddy/skills/kenworthy-master-shots-vol1
 ```
 
-## Files
+**手动**：把整个仓库放进你的 Agent 读取技能的目录（如 `~/.agents/skills/` 或 `~/.claude/skills/`），根目录的 `SKILL.md` 会被自动识别。
 
-| File | Contents |
-|---|---|
-| `SKILL.md` | Entry point: workflow, core principles, scene → technique lookup, chapter and topic indexes |
-| `techniques.md` | All 100 techniques: number → purpose → lens / position / movement |
-| `chapters/ch01–ch12` | Per-technique operating steps, key concepts, anti-patterns, a worked example from the book's reference films |
-| `glossary.md` | Key terms |
-| `patterns.md` | 12 cross-chapter shooting patterns |
-| `cheatsheet.md` | Decision tables for lens, camera height, movement vs. stillness, thresholds |
+---
 
-## Usage
+## 适用范围与限制
 
-- Describe a scene: "两个人在门口争执，一方想进一方不让，设计镜头"
-- Ask for a technique: `4.9`
-- Ask for a chapter: `ch07`
+- **只覆盖本书内容**：场景级的机位与调度设计。剧本结构、表演指导、灯光布置、录音不在范围内。
+- **原书图片未被读取**：原书有 454 张电影截图、俯视轨迹图和电脑合成效果图，本技能只从文字提炼。所有站位和运动轨迹都是按文字描述还原的，复杂调度建议实拍前排练验证。
+- **参考影片**：每个技巧都列出原书引用的电影，仅作示范用途。想深入理解某个技巧，建议对照原书图示观看对应片段。
 
-## Scope
+---
 
-Scene-level camera design only. The source book's stills and overhead diagrams were not read; blocking is reconstructed from the text, so rehearse complex setups before shooting.
+## 内容说明
+
+- 本仓库内容是对原书方法的**结构化提炼与总结**，不是原文，也不包含原书正文或图片。
+- 生成工具：[book-to-skill](https://github.com/virgiliojr94/book-to-skill)；生成日期：2026-12-07。
+- 原书著作权归作者及出版方所有。引用的电影名称归各自权利人所有，仅用于说明拍摄方法。
+- 如果你是作者或出版方并对此仓库有异议，请提 issue 联系删除。
